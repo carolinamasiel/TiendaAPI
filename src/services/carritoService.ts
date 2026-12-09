@@ -44,10 +44,10 @@ export async function agregarProductoAlCarrito(
 
         const producto = await tx.productos.findUnique({
             where: { id_producto: idProducto },
-            select: { stock: true },
+            select: { stock: true, activo: true },
         });
 
-        if (!producto) {
+        if (!producto?.activo) {
             throw new AppError("Producto no encontrado", 404);
         }
 
@@ -148,8 +148,8 @@ export async function cambiarDetalleDelCarrito(
             return null;
         }
 
-        if (cantidad > detalle.productos.stock) {
-            throw new AppError("La cantidad supera el stock disponible", 409);
+        if (!detalle.productos.activo || cantidad > detalle.productos.stock) {
+            throw new AppError("El producto no está disponible en esa cantidad", 409);
         }
 
         return tx.detalle_carrito.update({

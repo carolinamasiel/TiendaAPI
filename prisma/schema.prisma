@@ -83,6 +83,8 @@ model productos {
   nombre          String            @db.VarChar(150)
   precio          Decimal           @db.Decimal(12, 2)
   stock           Int               @default(0)
+  imagen          String?           @db.Text
+  activo          Boolean           @default(true)
   detalle_carrito detalle_carrito[]
   detalle_ventas  detalle_ventas[]
   categorias      categorias        @relation(fields: [id_categoria], references: [id_categoria], onDelete: NoAction, onUpdate: NoAction)
